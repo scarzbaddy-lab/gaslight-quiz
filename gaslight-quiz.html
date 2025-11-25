@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaslighting Recognition Quiz | Unscarred</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #fa709a;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+            font-weight: 300;
+        }
+        
+        .question {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .question:last-of-type {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            font-size: 1.15em;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .yes-no-container {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .yes-no-option {
+            flex: 1;
+            padding: 18px 24px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: white;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        
+        .yes-no-option:hover {
+            border-color: #fa709a;
+            background: #fff5f8;
+            transform: translateY(-2px);
+        }
+        
+        .yes-no-option.selected {
+            border-color: #fa709a;
+            background: linear-gradient(135deg, #fa709a15, #fee14015);
+            font-weight: 700;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.15em;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(250, 112, 154, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(250, 112, 154, 0.5);
+        }
+        
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+        
+        .results {
+            display: none;
+        }
+        
+        .results.show {
+            display: block;
+        }
+        
+        .result-box {
+            background: linear-gradient(135deg, #fff5f8 0%, #fff 100%);
+            padding: 35px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border-left: 6px solid #fa709a;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .score-display {
+            font-size: 3em;
+            color: #fa709a;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .result-title {
+            font-size: 2.2em;
+            color: #fa709a;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .result-description {
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            font-size: 1.05em;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .warning-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .warning-box p {
+            color: #856404;
+        }
+        
+        .pattern-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 2px solid #f0f0f0;
+        }
+        
+        .pattern-section h3 {
+            color: #fa709a;
+            margin-bottom: 18px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        .pattern-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .pattern-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05em;
+        }
+        
+        .pattern-list li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #fa709a;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .quiz-container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div id="quiz-section">
+            <h1>Are You Being Gaslit?</h1>
+            <p class="subtitle">Recognize reality distortion tactics</p>
+            
+            <div id="questions"></div>
+            
+            <button class="btn" id="submit-btn" onclick="calculateResults()" disabled>See My Results</button>
+        </div>
+        
+        <div id="results-section" class="results">
+            <div id="result-content"></div>
+            <button class="btn" onclick="resetQuiz()">Take Quiz Again</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "Do they deny saying things you clearly remember them saying?",
+            "Do they tell you you're 'too sensitive' or 'overreacting' when you express hurt?",
+            "Do you find yourself constantly questioning your own memory?",
+            "Do they tell you that events you remember didn't happen that way?",
+            "Do you apologize even when you're not sure what you did wrong?",
+            "Do they accuse you of things they're actually doing?",
+            "Do you feel like you're going crazy or losing your grip on reality?",
+            "Do they dismiss your feelings as irrational or invalid?",
+            "Do you second-guess yourself constantly in this relationship?",
+            "Do they tell you that other people think you're crazy or dramatic?",
+            "Do you feel like you can't trust your own perception anymore?",
+            "Do they rewrite history to make you look like the problem?",
+            "Do you find yourself defending your sanity to them?",
+            "Do they tell you you're remembering things wrong, but you know you're not?",
+            "Do you feel confused about what's real after conversations with them?",
+            "Do they use your past mistakes to invalidate your current concerns?",
+            "Do you struggle to make decisions because you don't trust yourself anymore?",
+            "Do they make you feel like everything is your fault?",
+            "Do you record conversations or save messages to prove you're not crazy?",
+            "Do you feel like you're constantly walking on eggshells about what's 'real'?"
+        ];
+
+        let answers = {};
+
+        function renderQuestions() {
+            const container = document.getElementById('questions');
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <div class="question-text">${index + 1}. ${q}</div>
+                    <div class="yes-no-container" id="options-${index}">
+                        <div class="yes-no-option" onclick="selectOption(${index}, 1)">Yes</div>
+                        <div class="yes-no-option" onclick="selectOption(${index}, 0)">No</div>
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectOption(questionIndex, value) {
+            const container = document.getElementById(`options-${questionIndex}`);
+            const options = container.getElementsByClassName('yes-no-option');
+            
+            Array.from(options).forEach(opt => opt.classList.remove('selected'));
+            options[value === 1 ? 0 : 1].classList.add('selected');
+            
+            answers[questionIndex] = value;
+            
+            if (Object.keys(answers).length === questions.length) {
+                document.getElementById('submit-btn').disabled = false;
+            }
+        }
+
+        function calculateResults() {
+            const totalYes = Object.values(answers).reduce((sum, val) => sum + val, 0);
+            displayResults(totalYes);
+        }
+
+        function displayResults(score) {
+            let level, color, title, description, tactics;
+            
+            if (score === 0) {
+                level = "No Gaslighting Detected";
+                color = "#27ae60";
+                title = "You're Not Being Gaslit";
+                description = "Based on your answers, you're not experiencing gaslighting in this relationship. You might have disagreements or conflicts, but the specific pattern of reality distortion - where someone systematically makes you question your own perception - isn't present. Trust your instincts and keep paying attention to how you feel.";
+                tactics = [
+                    "Your reality is being respected",
+                    "Your feelings are validated, not dismissed",
+                    "You trust your own memory and perception",
+                    "Disagreements don't make you question your sanity",
+                    "You feel clear-headed after conversations"
+                ];
+            } else if (score <= 7) {
+                level = "Early Warning Signs";
+                color = "#f39c12";
+                title = "You're Seeing Gaslighting Behaviors";
+                description = "Some reality distortion is happening. They might not be doing it constantly, but the pattern is there. You're starting to doubt yourself, question your memory, or feel confused after interactions. This is your gut telling you something is wrong. Trust it. Gaslighting starts small and escalates.";
+                tactics = [
+                    "Occasional denial of things they said",
+                    "Dismissing your feelings as overreactions",
+                    "Making you question your memory sometimes",
+                    "You're starting to second-guess yourself",
+                    "You feel confused after some conversations"
+                ];
+            } else if (score <= 14) {
+                level = "Active Gaslighting";
+                color = "#e67e22";
+                title = "You Are Being Gaslit";
+                description = "You're experiencing active gaslighting. Someone is systematically distorting your reality, making you question your memory, your feelings, your sanity. This isn't disagreement - it's manipulation designed to destabilize you. You're not crazy. You're being made to feel crazy. That's the point.";
+                tactics = [
+                    "Consistent denial of things you know happened",
+                    "Rewriting history to make you the problem",
+                    "Making you question your memory regularly",
+                    "You constantly second-guess yourself",
+                    "You feel like you're losing your grip on reality",
+                    "You apologize for things you didn't do"
+                ];
+            } else {
+                level = "Severe Gaslighting";
+                color = "#e74c3c";
+                title = "You Are Being Severely Gaslit";
+                description = "You're experiencing severe, systematic gaslighting. Your sense of reality has been so destabilized that you don't know what to trust anymore. You might be recording conversations to prove you're not crazy. You might feel like you're losing your mind. You're not. Someone is deliberately eroding your grip on reality to maintain control over you.";
+                tactics = [
+                    "You can't trust your own memory anymore",
+                    "You feel like you're going crazy",
+                    "You record conversations or save evidence to prove reality",
+                    "Your entire sense of self has been destabilized",
+                    "You constantly defend your sanity",
+                    "You feel trapped in confusion",
+                    "You don't know what's real anymore",
+                    "You blame yourself for everything"
+                ];
+            }
+            
+            const resultContent = document.getElementById('result-content');
+            resultContent.innerHTML = `
+                <div class="result-box" style="border-left-color: ${color}">
+                    <div class="score-display" style="color: ${color}">${score} / ${questions.length}</div>
+                    <div style="color: ${color}; font-weight: 600; font-size: 1.1em; margin-bottom: 10px;">${level}</div>
+                    <h2 class="result-title">${title}</h2>
+                    <p class="result-description">${description}</p>
+                    
+                    <div class="pattern-section">
+                        <h3>What This Looks Like:</h3>
+                        <ul class="pattern-list">
+                            ${tactics.map(tactic => `<li>${tactic}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    ${score > 5 ? `
+                    <div class="warning-box">
+                        <h3>You're Not Crazy</h3>
+                        <p>Gaslighting is designed to make you question your reality so you stop trusting yourself and start depending on the gaslighter's version of truth. Your instincts are right. Your memory is reliable. Your feelings are valid. Document what's happening. Talk to people outside the relationship. Trust yourself.</p>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            document.getElementById('quiz-section').classList.add('hidden');
+            document.getElementById('results-section').classList.add('show');
+        }
+
+        function resetQuiz() {
+            answers = {};
+            document.getElementById('questions').innerHTML = '';
+            document.getElementById('quiz-section').classList.remove('hidden');
+            document.getElementById('results-section').classList.remove('show');
+            document.getElementById('submit-btn').disabled = true;
+            renderQuestions();
+        }
+
+        renderQuestions();
+    </script>
+</body>
+</html>
